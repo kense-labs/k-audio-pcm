@@ -1,6 +1,6 @@
 package {
     name = "audio_pcm"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K1541 K 采样缓冲 (图形与媒体 / 音频编解码)"
