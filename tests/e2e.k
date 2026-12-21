@@ -16,5 +16,6 @@ fn main() {
     for j in 480 { assert(result[2 * j] == result[2 * j + 1] && abs(mono[j] - result[2 * j]) <= 1.0 / 32768.0); }
     assert(audio_pcm::pcm_diagnostic(audio_pcm::read_frames(data[0..1919], 48000, 2, 2, result[..], meta)) == "incomplete frame" && meta.frames == 480);
     assert(audio_pcm::read_frames("\0\0\0\0", 8000, 1, 1, mono[..], other) == 0 && mono[0] == 0.0 && mono[1] == 0.0);
+    assert(audio_pcm::read_frames("\0\0\0\0", 8000, 2, 2, result[..], other) == 0 && audio_pcm::read_frames("\0\0\0\0", 8000, 2, 1, mono[..], other) == 0);
     print("E2E OK");
 }
